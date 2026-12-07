@@ -14,6 +14,8 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
 
 <p align="center"><a href="#快速安裝">快速安裝</a> · <a href="#打字體驗">打字體驗</a> · <a href="docs/INSTALL.md">完整指南</a> · <a href="docs/TESTING.md">測試結果</a> · <a href="#english">English</a></p>
 
+<p align="center"><a href="https://github.com/kleo66/CangNext/releases/tag/v0.7.0"><img src="https://img.shields.io/badge/Download-Windows%20x64%20%7C%20v0.7.0-087F8C?style=for-the-badge" alt="Download CangNext for Windows"></a></p>
+
 ## 為甚麼是 CangNext？
 
 打倉頡多年，最順手的輸入法往往不是功能最多的，而是懂得把你想打的字放在前面。CangNext 建基於開源 Rime／小狼毫，以香港、澳門及廣東話用字習慣為重點，兼顧傳統倉頡三代和五代的拆碼習慣。
@@ -31,7 +33,7 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
 **目前支援：** Windows x64，已於 [小狼毫 Weasel 0.17.4](https://github.com/rime/weasel/releases/tag/0.17.4) 測試。此為獨立輸入方案，並非新的完整輸入法引擎。其他平台及架構尚未驗證。
 
 1. 安裝並啟用小狼毫（Rime）。
-2. [下載 CangNext](https://github.com/kleo66/CangNext/archive/refs/heads/main.zip)，解壓縮。
+2. 到 [v0.7.0 下載頁](https://github.com/kleo66/CangNext/releases/tag/v0.7.0) 下載 `CangNext-v0.7.0-Windows-x64.zip`，解壓縮。
 3. 於解壓後的資料夾開啟 PowerShell，執行 ` .\install.ps1`。若系統阻止執行，請參考 [手動安裝](docs/INSTALL.md#手動安裝)；無需更改全系統安全設定。
 4. 在小狼毫通知區圖示選「輸入法設定」，勾選 **CangNext｜新世代倉頡**，再重新部署。
 5. 用 F4（或 Ctrl＋反引號）打開 Rime 方案選單，選 CangNext。

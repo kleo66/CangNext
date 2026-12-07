@@ -18,3 +18,5 @@ Thanks to 朱邦復先生 for the Cangjie input method, Rime contributors for th
 The downloaded prediction DB is the unmodified upstream asset at [data-1.0/predict.db](https://github.com/rime/librime-predict/releases/download/data-1.0/predict.db); it is not bundled in this repository. Its SHA-256 is pinned in the installer and test harness. No personal prediction database or private user dictionary is distributed.
 
 The Windows x64 sound adapter is original CangNext code and calls the Windows `MessageBeep` API only. Corresponding C source and build instructions are included.
+
+License and attribution copies for the Rime source data: [LGPL-3.0](licenses/LGPL-3.0.txt), [Cangjie authors](licenses/RIME-CANGJIE-AUTHORS.txt), [Essay authors](licenses/RIME-ESSAY-AUTHORS.txt), and the root [GPL-3.0 license](LICENSE).
