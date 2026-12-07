@@ -1,0 +1,225 @@
+# encoding: utf-8
+# CangNext by Kenny Leong, based on Rime Cangjie 5.
+schema:
+  schema_id: cangnext
+  name: "CangNext｜新世代倉頡"
+  version: "0.7.0"
+  author:
+    - Kenny Leong
+  description: |
+    CangNext by Kenny Leong，為廣東話及繁體中文用家而設。
+    兼容倉頡三代及五代字碼，以香港字詞頻率改善候選排序及聯想。
+  dependencies:
+    - luna_quanpin
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 西文 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: simplification
+    reset: 0
+    states: [ 漢字, 汉字 ]
+  - name: extended_charset
+    states: [ 常用, 增廣 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+  - name: prediction
+    reset: 1
+    states: [ 關閉預測, 開啓預測 ]
+
+engine:
+  processors:
+    - lua_processor@*cangnext_ascii_guard
+    - lua_processor@*cangnext_code_guard
+    - predictor
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - predict_translator
+    - punct_translator
+    - reverse_lookup_translator
+    - lua_translator@*cangnext_cangjie3_translator
+    - table_translator
+  filters:
+    - simplifier
+    - uniquifier
+    - single_char_filter
+    - lua_filter@*cangnext_rank
+
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Shift_L: clear
+    Shift_R: clear
+    Caps_Lock: clear
+    Control_L: noop
+    Control_R: noop
+    Eisu_toggle: clear
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " ;"
+
+translator:
+  dictionary: cangjie5
+  prism: cangnext
+  enable_charset_filter: true
+  enable_sentence: false
+  enable_user_dict: false
+  enable_encoder: false
+  encode_commit_history: false
+  max_phrase_length: 5
+  preedit_format:
+    - 'xform/^([a-z]*)$/$1\t（\U$1\E）/'
+    - "xlit|ABCDEFGHIJKLMNOPQRSTUVWXYZ|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜符|"
+  comment_format:
+    - "xlit|abcdefghijklmnopqrstuvwxyz~|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜符～|"
+
+reverse_lookup:
+  dictionary: luna_pinyin
+  prism: luna_quanpin
+  prefix: "`"
+  suffix: "'"
+  tips: 〔拼音〕
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+  comment_format:
+    - "xlit|abcdefghijklmnopqrstuvwxyz|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜符|"
+
+simplifier:
+  tips: all
+
+punctuator:
+  symbols:
+    __include: symbols:/punctuator/symbols
+  # Chinese punctuation is direct; keyboard/technical symbols remain literal.
+  half_shape:
+    "!": {commit: "！"}
+    '"': {pair: ["“", "”"]}
+    "#": {commit: "#"}
+    "$": {commit: "$"}
+    "%": {commit: "%"}
+    "&": {commit: "&"}
+    "'": {pair: ["‘", "’"]}
+    "(": {commit: "（"}
+    ")": {commit: "）"}
+    "*": {commit: "*"}
+    "+": {commit: "+"}
+    ",": {commit: "，"}
+    "-": {commit: "-"}
+    ".": {commit: "。"}
+    "/": {commit: "/"}
+    ":": {commit: "："}
+    ";": {commit: "；"}
+    "<": {commit: "<"}
+    "=": {commit: "="}
+    ">": {commit: ">"}
+    "?": {commit: "？"}
+    "@": {commit: "@"}
+    "[": {commit: "["}
+    "\\": {commit: "\\"}
+    "]": {commit: "]"}
+    "^": {commit: "^"}
+    "_": {commit: "_"}
+    "`": {commit: "`"}
+    "{": {commit: "{"}
+    "|": {commit: "|"}
+    "}": {commit: "}"}
+    "~": {commit: "~"}
+  full_shape:
+    " ": {commit: "　"}
+    "!": {commit: "！"}
+    '"': {pair: ["“", "”"]}
+    "#": {commit: "#"}
+    "$": {commit: "$"}
+    "%": {commit: "%"}
+    "&": {commit: "&"}
+    "'": {pair: ["‘", "’"]}
+    "(": {commit: "（"}
+    ")": {commit: "）"}
+    "*": {commit: "*"}
+    "+": {commit: "+"}
+    ",": {commit: "，"}
+    "-": {commit: "-"}
+    ".": {commit: "。"}
+    "/": {commit: "/"}
+    ":": {commit: "："}
+    ";": {commit: "；"}
+    "<": {commit: "<"}
+    "=": {commit: "="}
+    ">": {commit: ">"}
+    "?": {commit: "？"}
+    "@": {commit: "@"}
+    "[": {commit: "["}
+    "\\": {commit: "\\"}
+    "]": {commit: "]"}
+    "^": {commit: "^"}
+    "_": {commit: "_"}
+    "`": {commit: "`"}
+    "{": {commit: "{"}
+    "|": {commit: "|"}
+    "}": {commit: "}"}
+    "~": {commit: "~"}
+
+key_binder:
+  # Page Up/Down still navigate candidates. Do not repurpose punctuation keys
+  # for paging, particularly when a next-character suggestion is displayed.
+  bindings:
+    - {accept: "Control+p", send: Up, when: composing}
+    - {accept: "Control+n", send: Down, when: composing}
+    - {accept: "Control+b", send: Left, when: composing}
+    - {accept: "Control+f", send: Right, when: composing}
+    - {accept: "Control+a", send: Home, when: composing}
+    - {accept: "Control+e", send: End, when: composing}
+    - {accept: "Control+d", send: Delete, when: composing}
+    - {accept: "Control+k", send: "Shift+Delete", when: composing}
+    - {accept: "Control+h", send: BackSpace, when: composing}
+    - {accept: "Control+g", send: Escape, when: composing}
+    - {accept: "Control+bracketleft", send: Escape, when: composing}
+    - {accept: "Control+y", send: Page_Up, when: composing}
+    - {accept: "Alt+v", send: Page_Up, when: composing}
+    - {accept: "Control+v", send: Page_Down, when: composing}
+    - {accept: ISO_Left_Tab, send: "Shift+Left", when: composing}
+    - {accept: "Shift+Tab", send: "Shift+Left", when: composing}
+    - {accept: Tab, send: "Shift+Right", when: composing}
+    - {accept: "Control+Shift+1", select: .next, when: always}
+    - {accept: "Control+Shift+2", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+3", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+4", toggle: simplification, when: always}
+    - {accept: "Control+Shift+5", toggle: extended_charset, when: always}
+    - {accept: "Control+Shift+exclam", select: .next, when: always}
+    - {accept: "Control+Shift+at", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+numbersign", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+dollar", toggle: simplification, when: always}
+    - {accept: "Control+Shift+percent", toggle: extended_charset, when: always}
+    - {accept: "Control+period", toggle: ascii_punct, when: always}
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: '^/([0-9]0?|[A-Za-z]+)$'
+    reverse_lookup: "`[a-z]*'?$|[a-z]+'$"
+
+menu:
+  page_size: 9
+
+predictor:
+  db: predict-cangnext.db
+  max_candidates: 9
+  max_iterations: 2

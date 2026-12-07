@@ -1,0 +1,7 @@
+# Preserve byte-for-byte upstream snapshots for SHA-256 reproducibility.
+data/upstream/** -text
+*.dll binary
+*.lua text eol=lf
+*.yaml text eol=lf
+data/upstream/**/*.yaml -text
+*.svg text eol=lf

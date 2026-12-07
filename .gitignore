@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.userdb/
+*.userdb.txt
+*.log
+*.db
+*.tmp
+*.obj
+*.lib
+*.exp
+*.bak
+build/
+backup/
+*.custom.yaml
+installation.yaml
+user.yaml
+.DS_Store
