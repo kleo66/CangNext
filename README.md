@@ -24,8 +24,10 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
 - **兩碼快打** — 常用字以頭碼補全，同時保留真實倉頡碼；不是模糊猜字。
 - **三代、五代兼容** — 例如 `igp`、`iogp` 均可打出「應」。
 - **本機操作** — 排序、聯想及錯碼檢查在本機運行；CangNext 不包含網絡遙測或私人字典收集功能。
-**目前支援：** Windows x64，已於 [小狼毫 Weasel 0.17.4](https://github.com/rime/weasel/releases/tag/0.17.4) 測試。此為獨立輸入方案，並非新的完整輸入法引擎。其他平台及架構尚未驗證。
+
 ## 快速安裝
+
+**目前支援：** Windows x64，已於 [小狼毫 Weasel 0.17.4](https://github.com/rime/weasel/releases/tag/0.17.4) 測試。此為獨立輸入方案，並非新的完整輸入法引擎。其他平台及架構尚未驗證。
 
 1. 安裝並啟用小狼毫（Rime）。
 2. 到 [v0.7.0 下載頁](https://github.com/kleo66/CangNext/releases/tag/v0.7.0) 下載 `CangNext-v0.7.0-Windows-x64.zip`，解壓縮。
