@@ -45,7 +45,7 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
 
 ## English
 
-CangNext is a Cangjie input scheme for Rime/Weasel, tuned for Hong Kong, Macau and everyday Cantonese. It prioritizes familiar Traditional Chinese characters, supports genuine CJ3 and CJ5 codes, and rejects invalid keystrokes instead of committing unintended raw letters with Space. Tested with Windows x64 and Weasel 0.17.4. Existing Rime schemas and dictionaries remain untouched by the installer.
+CangNext is a Cangjie input scheme for Rime/Weasel, tuned for Hong Kong, Macau and everyday Cantonese. It prioritizes familiar Traditional Chinese characters and supports genuine CJ3 and CJ5 codes. Tested with Windows x64 and Weasel 0.17.4. Existing Rime schemas and dictionaries remain untouched by the installer.
 
 See [installation](docs/INSTALL.md), [testing](docs/TESTING.md), and [third-party notices](THIRD_PARTY_NOTICES.md) for details.
 
