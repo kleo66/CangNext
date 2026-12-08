@@ -12,7 +12,7 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
   <img src="https://img.shields.io/badge/license-GPL--3.0-2C974B" alt="GPL 3.0">
 </p>
 
-<p align="center"><a href="#快速安裝">快速安裝</a> · <a href="#打字體驗">打字體驗</a> · <a href="docs/INSTALL.md">完整指南</a> · <a href="docs/TESTING.md">測試結果</a> · <a href="#english">English</a></p>
+<p align="center"><a href="#快速安裝">快速安裝</a> · <a href="docs/INSTALL.md">完整指南</a> · <a href="docs/TESTING.md">測試結果</a> · <a href="#english">English</a></p>
 
 <p align="center"><a href="https://github.com/kleo66/CangNext/releases/tag/v0.7.0"><img src="https://img.shields.io/badge/Download-Windows%20x64%20%7C%20v0.7.0-087F8C?style=for-the-badge" alt="Download CangNext for Windows"></a></p>
 
@@ -23,14 +23,9 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
 - **廣東話優先** — 以粵典公開語料頻率調整字詞排序，常用繁體字更容易選到。
 - **兩碼快打** — 常用字以頭碼補全，同時保留真實倉頡碼；不是模糊猜字。
 - **三代、五代兼容** — 例如 `igp`、`iogp` 均可打出「應」。
-- **錯碼即時提示** — 無效按鍵立即拒絕；無候選時 Space 清空而不會誤提交英文字母。
-- **自然聯想** — 例如「點 → 解」、「台 → 灣」、「數 → 字」。
-- **乾淨標點與中英切換** — 中文句號直接出 `。`，`@` 等常用符號直接輸出。
 - **本機操作** — 排序、聯想及錯碼檢查在本機運行；CangNext 不包含網絡遙測或私人字典收集功能。
-
-## 快速安裝
-
 **目前支援：** Windows x64，已於 [小狼毫 Weasel 0.17.4](https://github.com/rime/weasel/releases/tag/0.17.4) 測試。此為獨立輸入方案，並非新的完整輸入法引擎。其他平台及架構尚未驗證。
+## 快速安裝
 
 1. 安裝並啟用小狼毫（Rime）。
 2. 到 [v0.7.0 下載頁](https://github.com/kleo66/CangNext/releases/tag/v0.7.0) 下載 `CangNext-v0.7.0-Windows-x64.zip`，解壓縮。
@@ -39,21 +34,6 @@ A modern Cangjie experience for Traditional Chinese and Cantonese.</p>
 5. 用 F4（或 Ctrl＋反引號）打開 Rime 方案選單，選 CangNext。
 
 安裝器只更新 CangNext 專屬檔案，不修改現有倉頡、自訂方案、使用者字典或 `default.custom.yaml`。
-
-## 打字體驗
-
-| 輸入 | 預期結果 |
-| --- | --- |
-| `ql`（手中） | 排 |
-| `lv` | 數 |
-| `igp` 或 `iogp` | 應 |
-| `hoami` | 得 |
-| `hoahi` | 拒絕最後一個 `i`（保留 `hoah`） |
-| 無候選時按 Space | 提示音並清空，不輸出英文 |
-| 無候選時按 Enter | 提交目前英文字母 |
-| `.` / `@` | `。` / `@` |
-
-聯想可於方案選單關閉。CangNext 預設不使用個人學習字典，以維持候選次序穩定。罕用碼仍可透過真實完整字碼輸入。
 
 ## 狀態與貢獻
 
